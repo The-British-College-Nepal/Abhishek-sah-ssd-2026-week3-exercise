@@ -2,10 +2,9 @@
 package stats;
 
 /**
- * Stores integer values and calculates their statistics.
+ * Calculates statistical metrics from a dynamic collection of integer values.
  *
  * @author Abhishek Sah
- * @version 1.0
  */
 public class Stats {
 
@@ -13,46 +12,78 @@ public class Stats {
 	private int count;
 
 	/**
-	 * Creates a Stats object with the specified array capacity.
+	 * Creates a Stats object with the specified maximum capacity.
 	 *
-	 * @param capacity initial array capacity
+	 * @param capacity the maximum number of values that can be stored
 	 */
 	public Stats(int capacity) {
-		if (capacity <= 0) {
-			throw new IllegalArgumentException("Capacity must be positive");
-		}
-
-		this.numbers = new int[capacity];
-		this.count = 0;
+		numbers = new int[capacity];
+		count = 0;
 	}
 
 	/**
-	 * Adds a new value to the array.
+	 * Adds an integer value to the collection.
 	 *
-	 * @param number value to add
+	 * @param value the integer value to be added
 	 */
-	public void addValue(int number) {
-		if (count == numbers.length) {
-			int[] newNumbers = new int[numbers.length * 2];
-
-			System.arraycopy(numbers, 0, newNumbers, 0, count);
-
-			numbers = newNumbers;
+	public void addValue(int value) {
+		if (count < numbers.length) {
+			numbers[count] = value;
+			count++;
 		}
-
-		numbers[count] = number;
-		count++;
 	}
 
 	/**
-	 * Returns the maximum value.
+	 * Returns the number of stored values.
 	 *
-	 * @return largest stored value
+	 * @return the total number of values stored
+	 */
+	public int getCount() {
+		return count;
+	}
+
+	/**
+	 * Calculates the total sum of stored values.
+	 *
+	 * @return the sum of all stored values
+	 */
+	public int getTotal() {
+		int total = 0;
+
+		for (int i = 0; i < count; i++) {
+			total += numbers[i];
+		}
+
+		return total;
+	}
+
+	/**
+	 * Calculates the average of stored values.
+	 *
+	 * @return the average of all stored values
+	 * @throws IllegalStateException if no values have been added
+	 */
+	public double getAverage() {
+		if (count == 0) {
+			throw new IllegalStateException(
+					"No values have been added to calculate statistics."
+			);
+		}
+
+		return (double) getTotal() / count;
+	}
+
+	/**
+	 * Finds the maximum value in the collection.
+	 *
+	 * @return the maximum stored value
 	 * @throws IllegalStateException if no values have been added
 	 */
 	public int getMax() {
 		if (count == 0) {
-			throw new IllegalStateException("No values have been added");
+			throw new IllegalStateException(
+					"No values have been added to calculate statistics."
+			);
 		}
 
 		int max = numbers[0];
@@ -67,14 +98,16 @@ public class Stats {
 	}
 
 	/**
-	 * Returns the minimum value.
+	 * Finds the minimum value in the collection.
 	 *
-	 * @return smallest stored value
+	 * @return the minimum stored value
 	 * @throws IllegalStateException if no values have been added
 	 */
 	public int getMin() {
 		if (count == 0) {
-			throw new IllegalStateException("No values have been added");
+			throw new IllegalStateException(
+					"No values have been added to calculate statistics."
+			);
 		}
 
 		int min = numbers[0];
@@ -86,43 +119,5 @@ public class Stats {
 		}
 
 		return min;
-	}
-
-	/**
-	 * Calculates the average value.
-	 *
-	 * @return average of all stored values
-	 * @throws IllegalStateException if no values have been added
-	 */
-	public double getAverage() {
-		if (count == 0) {
-			throw new IllegalStateException("No values have been added");
-		}
-
-		return (double) getTotal() / count;
-	}
-
-	/**
-	 * Calculates the total of all stored values.
-	 *
-	 * @return sum of stored values
-	 */
-	public int getTotal() {
-		int total = 0;
-
-		for (int i = 0; i < count; i++) {
-			total += numbers[i];
-		}
-
-		return total;
-	}
-
-	/**
-	 * Returns the actual number of stored values.
-	 *
-	 * @return number of values added
-	 */
-	public int getCount() {
-		return this.count;
 	}
 }
